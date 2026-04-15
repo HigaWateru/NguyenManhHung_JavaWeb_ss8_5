@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <title>Title</title>
+</head>
+<body>
+<form th:action="@{/tour/create}" th:object="${tour}" method="post">
+    <div>
+        <label>Tour Code: </label>
+        <input type="text" th:field="*{tourCode}" />
+        <p style="color:red" th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}"></p>
+    </div>
+    <div>
+        <label>Giá tiền: </label><br>
+        <label>Giá người lớn</label>
+        <input type="number" th:field="*{adultPrice}" />
+        <label>Giá trẻ em</label>
+        <input type="number" th:field="*{childPrice}" />
+        <p style="color:red" th:if="${#fields.hasErrors('childPrice')}" th:errors="*{childPrice}"></p>
+    </div>
+    <div>
+        <label>Lịch trình:</label><br>
+        <label>Ngày khởi hành: </label>
+        <input type="date" th:field="*{startDate}" />
+        <label>Ngày kết thúc</label>
+        <input type="date" th:field="*{endDate}" />
+        <p style="color:red" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></p>
+    </div>
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>

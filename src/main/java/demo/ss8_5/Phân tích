@@ -1,0 +1,10 @@
+1. Thiết kế kiến trúc + Logic
+- Format: VN_12345 hoặc INT_12345 => @NotBlank + @Pattern
+- Giá tiền: @Positive
+            child < adult => custom valid
+- Ngày tháng: @FutureOrPresent
+              endDate > startDate => custom valid
+
+Flow:
+Người dùng nhập form => submit post => valid tour => @Pattern, @Positive, ..., custom valid =>
+Nếu lỗi: => return "create-tour" => in ra BindingResult
